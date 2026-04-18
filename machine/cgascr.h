@@ -18,13 +18,19 @@
 class CGA_Screen {
 private:
 /* Add your code here */ 
-
+	volatile unsigned char *video; // 0xB8000
+	int x;
+	int y;
 public:
 	CGA_Screen(const CGA_Screen &copy) = delete; // prevent copying
 	CGA_Screen& operator=(const CGA_Screen&) = delete; // prevent assignment
-	CGA_Screen()
+	CGA_Screen(): video((unsigned char*)0xb8000), x(0), y(0){}
 /* Add your code here */ 
-{}
+	void show(int x, int y, char c, unsigned char attrib);
+	void setpos(int x, int y);
+       	void getpos(int &x, int &y);
+	void print(char *text, int length, unsigned char attrib);	
+
 
 /* Add your code here */ 
 };

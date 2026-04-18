@@ -12,4 +12,10 @@
 
 #include "machine/cgascr.h"
 
-/* Add your code here */ 
+/* Add your code here */
+
+void CGA_Screen::show(int x, int y, char c, unsigned char attrib){
+	int pos=(y*80+x)*2;
+	video[pos]=c;
+	video[pos+1]=attrib;
+}
