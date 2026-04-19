@@ -17,10 +17,17 @@
 #define __strbuf_include__
 
 class Stringbuffer {
+protected:
+   static const int SIZE = 1024;
+   char buffer[SIZE];
+   int pos;
 public:
+    Stringbuffer();
 	Stringbuffer(const Stringbuffer &copy) = delete; // prevent copying
 	Stringbuffer& operator=(const Stringbuffer&) = delete; // prevent assignment
-/* Add your code here */ 
+    void put(char c);
+    virtual void flush()=0;
+
 };
 
 #endif
