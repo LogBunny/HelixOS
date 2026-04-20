@@ -21,6 +21,7 @@ protected:
    static const int SIZE = 1024;
    char buffer[SIZE];
    int pos;
+   int size;
 public:
     Stringbuffer();
 	Stringbuffer(const Stringbuffer &copy) = delete; // prevent copying

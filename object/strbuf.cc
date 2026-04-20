@@ -15,12 +15,13 @@
 
 #include "strbuf.h"
 
-Stringbuffer::Stringbuffer() : pos(0) {}
+Stringbuffer::Stringbuffer() : pos(0), size(0) {}
 
 void Stringbuffer::put(char c) {
     buffer[pos++] = c;
-
+    size++;
     if(pos == SIZE){
         flush();
+        size = 0;
     }
 }
