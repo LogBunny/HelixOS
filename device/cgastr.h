@@ -14,16 +14,21 @@
 #ifndef __cgastr_include__
 #define __cgastr_include__
 
-#include "object/o_stream.h"
+#include "object/strbuf.h"
 #include "machine/cgascr.h"
 
-class CGA_Stream
-/* Add your code here */ 
+class CGA_Stream : public Stringbuffer
 {
+private:
+    CGA_Screen screen;
+
 public:
-	CGA_Stream(CGA_Stream &copy) = delete; // prevent copying
-	CGA_Stream& operator=(const CGA_Stream&) = delete; // prevent assignment
-/* Add your code here */ 
+    CGA_Stream() = default;
+
+    CGA_Stream(const CGA_Stream &copy) = delete;
+    CGA_Stream& operator=(const CGA_Stream&) = delete;
+
+    void flush() override;
 };
 
 #endif

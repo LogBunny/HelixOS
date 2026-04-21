@@ -1,17 +1,19 @@
-/* Add your code here */ 
-
 #include "machine/cgascr.h"
+#include "device/cgastr.h"
+#include "object/o_stream.h"
 
 int main()
 {
-/* Add your code here */ 
- CGA_Screen screen;
- // P.S. DON'T FORGET TO BUMP OS VERSION WITH EACH RELEASE
- screen.print("PurrOS 2.0.0        ",20,0x07);// 0x07 is white text on blek bg
+    CGA_Screen screen;
 
-/* Add your code here */ 
- 
-/* Add your code here */ 
- 
-	return 0;
+    screen.print("PurrOS 2.0.0        ", 20, 0x07);
+
+    CGA_Stream buf;        // buffer backend (flushes to screen)
+    O_Stream out(&buf);    // stream formatter
+
+    out << "Hello O_Stream!" << endl;
+    out << "Number: " << 42 << endl;
+    out << "Char test: " << 'A' << endl;
+
+    return 0;
 }
