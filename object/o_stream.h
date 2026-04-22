@@ -65,6 +65,10 @@ public:
 O_Stream& endl(O_Stream& os);
 O_Stream& dec(O_Stream& os);
 O_Stream& hex(O_Stream& os);
+O_Stream& oct(O_Stream& os);
+O_Stream& bin(O_Stream& os);
+
+
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
 /*                          M A N I P U L A T O R S                          */
