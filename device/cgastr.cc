@@ -21,7 +21,9 @@ void CGA_Stream::flush()
 
     // print directly to CGA screen (fixed address)
     screen.print(buffer, pos, 0x07);
-
+    
     // reset buffer
     pos = 0;
+
+
 }
