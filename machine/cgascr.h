@@ -26,7 +26,7 @@ private:
 public:
 	CGA_Screen(const CGA_Screen &copy) = delete; // prevent copying
 	CGA_Screen& operator=(const CGA_Screen&) = delete; // prevent assignment
-	CGA_Screen(): video((unsigned char*)0xb8000), x(0), y(0), width(320), height(200){}
+	CGA_Screen(): video((unsigned char*)0xb8000), x(0), y(0), width(80), height(25){}
 /* Add your code here */ 
 	void show(int x, int y, char c, unsigned char attrib);
 	void setpos(int x, int y);

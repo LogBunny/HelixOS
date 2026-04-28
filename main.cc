@@ -1,4 +1,5 @@
 #include "machine/cgascr.h"
+#include "machine/keyctrl.h"
 #include "device/cgastr.h"
 #include "object/o_stream.h"
 
@@ -10,7 +11,7 @@ int main()
 
     CGA_Stream buf;        // buffer backend (flushes to screen)
     O_Stream kout(&buf);    // stream formatter
-    
+    Keyboard_Controller keyboard;
     kout << "PurrOS 2.0.0"<<endl;
     kout << "Hello O_Stream!"<<endl;
     kout << "Number: " << 42<<endl;
@@ -30,6 +31,15 @@ int main()
     kout << "pointer:      " << reinterpret_cast<void*>(1994473406541717165ul) << " -> 0x1badcafefee1dead" << endl;
     kout << "smiley:       " << static_cast<char>(1) << endl; 
     
+    Key k;
+
+    while (true) {
+    	k = keyboard.key_hit();
+    	if (!k.valid()) continue;       // no key yet, keep polling
+    	if (k.scancode() == 1) break;   // ESC scan code = 1
+    	kout << k.ascii();
+	buf.flush();
+    }
 
     buf.flush();
     return 0;

@@ -20,6 +20,7 @@ void CGA_Screen::show(int x, int y, char c, unsigned char attrib){
 	video[pos+1]=attrib;
 }
 
+
 void CGA_Screen::setpos(int x,int y){
 	// x and y define the cursor
 	// TODO: maybe in the future have a seperate cursor class?
