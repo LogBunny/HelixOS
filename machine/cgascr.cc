@@ -35,11 +35,44 @@ void CGA_Screen::getpos(int &x,int &y){
 void CGA_Screen::print(char *text, int length, unsigned char attrib){
 	
 	for(int i=0;i<length;i++){
-		show(this->x,this->y,text[i],attrib);
-		this->x++;
-		if(this->x>this->width){
+		char c=text[i];
+
+		if(c=='\n'){
+		  this->x=0;
+		  this->y++;
+		}else if(c=='\r'){
+		  this->x=0; // Support for CRLF line endings
+		}else{
+		  show(this->x,this->y,text[i],attrib);
+		  this->x++;
+		}
+		if(this->x>=this->width){
 			this->x=0;
 			this->y++;
 		}
+
+		if(this->y>=this->height){
+			scroll();
+			this->y=this->height - 1;
+		}
+
+	}
+}
+
+void CGA_Screen::scroll(){
+	int row_size=this->width*2;
+
+	for(int y=1;y<this->height;y++){
+		for(int x=0;x<row_size; x++){
+			video[(y-1)*row_size+x]=video[y*row_size+x];
+
+		}
+	}
+
+	int last_row=(this->height - 1) * row_size;
+	for(int x=0;x<this->width;x++){
+		// clearing the last row after scroll
+		video[last_row+x*2]=' ';
+		video[last_row+x*2+1]=0x07;//default
 	}
 }

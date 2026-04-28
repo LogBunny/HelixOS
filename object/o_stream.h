@@ -61,11 +61,13 @@ public:
 	O_Stream& operator<< (long number);
 	O_Stream& operator<< (char* text);
 	O_Stream& operator<<(O_Stream& (*fkt)(O_Stream&));
-	O_Stream& endl(O_Stream& os);
-	O_Stream& dec(O_Stream& os);
-	O_Stream& hex(O_Stream& os);
-
 };
+O_Stream& endl(O_Stream& os);
+O_Stream& dec(O_Stream& os);
+O_Stream& hex(O_Stream& os);
+O_Stream& oct(O_Stream& os);
+O_Stream& bin(O_Stream& os);
+
 
 /*---------------------------------------------------------------------------*/
 /*                                                                           */
