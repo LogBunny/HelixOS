@@ -11,7 +11,7 @@
 /* INCLUDES */
 
 #include "machine/keyctrl.h"
- 
+
 /* STATIC MEMBERS */
 
 unsigned char Keyboard_Controller::normal_tab[] = {
@@ -230,12 +230,20 @@ Keyboard_Controller::Keyboard_Controller() : ctrl_port(0x64), data_port(0x60)
 
 Key Keyboard_Controller::key_hit()
 {
-	Key invalid; // not explicitly initialized Key objects are invalid
-/* Add your code here */ 
-/* Add your code here */ 
- 
-/* Add your code here */ 
-	return invalid;
+    int status = ctrl_port.inb();
+
+    if (!(status & outb))
+        return invalid;
+
+    if (status & auxb)
+        return invalid;
+
+    code = data_port.inb();
+
+    if (key_decoded())
+        return gather;
+
+    return invalid;
 }
 
 // REBOOT: Reboots the PC. Yes, in a PC the keyboard controller is
@@ -269,18 +277,31 @@ void Keyboard_Controller::reboot()
 
 void Keyboard_Controller::set_repeat_rate(int speed, int delay)
 {
-/* Add your code here */ 
- 
-/* Add your code here */ 
- 
+    data_port.outb(kbd_cmd::set_speed);  // 0xF3
+
+    while (data_port.inb() != kbd_reply::ack);
+
+    data_port.outb((delay << 5) | speed);
+
+    while (data_port.inb() != kbd_reply::ack);
+
 }
 
 // SET_LED: sets or clears the specified LED
 
 void Keyboard_Controller::set_led(char led, bool on)
 {
-/* Add your code here */ 
- 
-/* Add your code here */ 
- 
+    if (on)
+        leds |= led;   // set bit
+    else
+        leds &= ~led;  // clear bit
+
+    data_port.outb(kbd_cmd::set_led);  // 0xED
+
+    while (data_port.inb() != kbd_reply::ack);  // 0xFA
+
+    data_port.outb(leds);
+
+    while (data_port.inb() != kbd_reply::ack);
+
 }
