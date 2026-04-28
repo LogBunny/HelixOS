@@ -230,6 +230,8 @@ Keyboard_Controller::Keyboard_Controller() : ctrl_port(0x64), data_port(0x60)
 
 Key Keyboard_Controller::key_hit()
 {
+    Key invalid;
+
     int status = ctrl_port.inb();
 
     if (!(status & outb))
