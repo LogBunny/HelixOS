@@ -12,6 +12,8 @@ int main()
     CGA_Stream buf;        // buffer backend (flushes to screen)
     O_Stream kout(&buf);    // stream formatter
     Keyboard_Controller keyboard;
+
+
     kout << "PurrOS 2.0.0"<<endl;
     kout << "Hello O_Stream!"<<endl;
     kout << "Number: " << 42<<endl;
@@ -36,7 +38,9 @@ int main()
     while (true) {
     	k = keyboard.key_hit();
     	if (!k.valid()) continue;       // no key yet, keep polling
-    	if (k.scancode() == 1) break;   // ESC scan code = 1
+    	if (k.scancode() == 1) {
+		keyboard.reboot();
+	}   // ESC scan code = 1
     	kout << k.ascii();
 	buf.flush();
     }

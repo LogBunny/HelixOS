@@ -12,19 +12,19 @@
 /* INCLUDES */
 
 /* FUNCTIONS */
-#include "machine/keyctrl.h"
+//#include "machine/keyctrl.h"
 extern "C" void guardian (unsigned int slot);
 
 /* GUARDIAN: Low-level interrupt handling. We will extend this function at */
 /*           a later point in time.                                        */
-Keyboard_Controller keyboard;
+//Keyboard_Controller keyboard;
 void guardian (unsigned int slot)
 {
-	if(slot == 33){
-		Key k = keyboard.key_hit();
-        	if (k.valid()) {
-            		kout << k.ascii();
-            		kout.flush();
-        	}
-	}
+//	if(slot == 33){
+//		Key k = keyboard.key_hit();
+  //      	if (k.valid()) {
+    //        		kout << k.ascii();
+      //      		kout.flush();
+        //	}
+	//}
 }

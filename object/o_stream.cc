@@ -183,6 +183,7 @@ O_Stream& endl(O_Stream& os) {
 }
 
 O_Stream& hex(O_Stream& os) {
+    os<< "0x";
     os.set_hex();
     return os;
 }
@@ -193,11 +194,13 @@ O_Stream& dec(O_Stream& os) {
 }
 
 O_Stream& oct(O_Stream& os) {
+    os<<"0";
     os.set_oct();
     return os;
 }
 
 O_Stream& bin(O_Stream& os) {
+    os<<"0b";
     os.set_bin();
     return os;
 }

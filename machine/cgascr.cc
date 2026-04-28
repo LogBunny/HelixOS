@@ -11,7 +11,7 @@
 /*****************************************************************************/
 
 #include "machine/cgascr.h"
-
+#include "machine/io_port.h"
 /* Add your code here */
 
 void CGA_Screen::show(int x, int y, char c, unsigned char attrib){
@@ -26,6 +26,13 @@ void CGA_Screen::setpos(int x,int y){
 	// TODO: maybe in the future have a seperate cursor class?
 	this->x=x;
 	this->y=y;
+	
+	int pos=y*80+x;
+	this->port.outb(0x0f);
+	this->data.outb(pos&0xff);
+	this->port.outb(0x0e);
+	this->data.outb((pos>>8)&0xff);
+	
 }
 
 void CGA_Screen::getpos(int &x,int &y){
@@ -56,6 +63,8 @@ void CGA_Screen::print(char *text, int length, unsigned char attrib){
 			scroll();
 			this->y=this->height - 1;
 		}
+
+		this->setpos(x,y);
 
 	}
 }
