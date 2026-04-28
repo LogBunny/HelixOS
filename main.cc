@@ -1,10 +1,12 @@
 #include "machine/cgascr.h"
+#include "machine/keyctrl.h"
 #include "device/cgastr.h"
 #include "object/o_stream.h"
 
 int main()
 {
     CGA_Screen screen;
+    Keyboard_Controller keyboard;
 
     screen.print("                    ", 20, 0x07);
 
@@ -29,6 +31,12 @@ int main()
     kout << "some int64_t: " << (1234567890123456789) << " -> 1234567890123456789" << endl;
     kout << "pointer:      " << reinterpret_cast<void*>(1994473406541717165ul) << " -> 0x1badcafefee1dead" << endl;
     kout << "smiley:       " << static_cast<char>(1) << endl; 
+
+    while(true){
+	Key k=keyboard.key_hit();
+	if(!k.valid()) break;
+	kout<< k.ascii();
+    }
     
 
     buf.flush();
