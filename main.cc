@@ -34,14 +34,36 @@ int main()
     kout << "smiley:       " << static_cast<char>(1) << endl; 
     
     Key k;
+    int delay_rate_speed=0;
+    int delay_rate_delay=0;
 
     while (true) {
     	k = keyboard.key_hit();
-    	if (!k.valid()) continue;       // no key yet, keep polling
-    	if (k.scancode() == 1) {
+	if (!k.valid()) continue;       // no key yet, keep polling
+    	if (k.scancode() == Key::scan::f1) {
+		//buf.flush();
 		keyboard.reboot();
+		while(true) asm("hlt");
 	}   // ESC scan code = 1
-    	kout << k.ascii();
+        	
+        	
+        	
+        //kout<<"scan code: "<<hex<<k.scancode()<<endl;	
+        	
+	if(k.scancode()==Key::scan::up){
+		delay_rate_delay++;
+	}else if(k.scancode() == Key::scan::down){
+		delay_rate_delay--;
+	}else if(k.scancode() == Key::scan::left){
+		delay_rate_speed--;
+	}else if(k.scancode() == Key::scan::right){
+		delay_rate_speed++;
+	}else{
+		kout<< k.ascii();
+	}
+
+	keyboard.set_repeat_rate(delay_rate_speed,delay_rate_delay);
+    	//kout << k.ascii();
 	buf.flush();
     }
 

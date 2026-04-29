@@ -261,10 +261,10 @@ void Keyboard_Controller::reboot()
 	*(unsigned short *)0x472 = 0x1234;
 
 	// keyboard controller triggers the reset
-	do {
-		status =
-		    ctrl_port.inb(); // wait until last command is processed
-	} while ((status & inpb) != 0);
+	//do {
+	//	status =
+	//	    ctrl_port.inb(); // wait until last command is processed
+	//} while ((status & inpb) != 0);
 	ctrl_port.outb(cpu_reset); // reset
 }
 
@@ -279,13 +279,24 @@ void Keyboard_Controller::reboot()
 
 void Keyboard_Controller::set_repeat_rate(int speed, int delay)
 {
+    if(speed<=0){
+    	speed=0;
+    }else if(speed>=31){
+    	speed=31;
+    }
+
+    if(delay<=0){
+    	delay=0;
+    }else if(delay>=3){
+    	delay=3;
+    }
     data_port.outb(kbd_cmd::set_speed);  // 0xF3
 
-    while (data_port.inb() != kbd_reply::ack);
+    //while (data_port.inb() != kbd_reply::ack);
 
     data_port.outb((delay << 5) | speed);
 
-    while (data_port.inb() != kbd_reply::ack);
+    //while (data_port.inb() != kbd_reply::ack);
 
 }
 
