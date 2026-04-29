@@ -51,18 +51,20 @@ int main()
         //kout<<"scan code: "<<hex<<k.scancode()<<endl;	
         	
 	if(k.scancode()==Key::scan::up){
-		delay_rate_delay++;
+		if(delay_rate_delay < 3) delay_rate_delay++;
+		keyboard.set_repeat_rate(delay_rate_speed, delay_rate_delay);
 	}else if(k.scancode() == Key::scan::down){
-		delay_rate_delay--;
+		if(delay_rate_delay > 0) delay_rate_delay--;
+		keyboard.set_repeat_rate(delay_rate_speed, delay_rate_delay);
 	}else if(k.scancode() == Key::scan::left){
-		delay_rate_speed--;
+		if(delay_rate_speed > 0) delay_rate_speed--;
+		keyboard.set_repeat_rate(delay_rate_speed, delay_rate_delay);
 	}else if(k.scancode() == Key::scan::right){
-		delay_rate_speed++;
+		if(delay_rate_speed < 31) delay_rate_speed++;
+		keyboard.set_repeat_rate(delay_rate_speed, delay_rate_delay);
 	}else{
 		kout<< k.ascii();
 	}
-
-	keyboard.set_repeat_rate(delay_rate_speed,delay_rate_delay);
     	//kout << k.ascii();
 	buf.flush();
     }
