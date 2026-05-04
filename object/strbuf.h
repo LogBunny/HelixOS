@@ -16,18 +16,23 @@
 #ifndef __strbuf_include__
 #define __strbuf_include__
 
+// The derived class must have flush() to print the buffer  and also
+// reset pos to 0 after printing, Stringbuffer will not do that for us.
+// Only handles assembling the buffer, not printing it. and size is hardcoded to
+// 80 + 1 (for null char) because its just for old cga terminals which had 80
+// columns.
 class Stringbuffer {
 protected:
-   static const int SIZE = 80 + 1; // old terminals had 80 character line width and +1 is for abiding by c/cpp standard of null terminated strings
-   char buffer[SIZE];
-   int pos;
-public:
-    Stringbuffer();
-	Stringbuffer(const Stringbuffer &copy) = delete; // prevent copying
-	Stringbuffer& operator=(const Stringbuffer&) = delete; // prevent assignment
-    void put(char c);
-    virtual void flush()=0;
+  static const int SIZE = 80 + 1;
+  char buffer[SIZE];
+  int pos;
 
+public:
+  Stringbuffer();
+  Stringbuffer(const Stringbuffer &copy) = delete;        // prevent copying
+  Stringbuffer &operator=(const Stringbuffer &) = delete; // prevent assignment
+  void put(char c);
+  virtual void flush() = 0;
 };
 
 #endif

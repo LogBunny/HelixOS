@@ -18,8 +18,8 @@
 Stringbuffer::Stringbuffer() : pos(0) {}
 
 void Stringbuffer::put(char c) {
-    buffer[pos++] = c;
-    if(pos == SIZE){
-        flush();
-    }
+  buffer[pos++] = c;
+  if (pos >= SIZE - 1) {
+    flush();
+  }
 }

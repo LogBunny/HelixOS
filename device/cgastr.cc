@@ -16,14 +16,6 @@
 
 void CGA_Stream::flush()
 {
-    // terminate buffer
-    buffer[pos] = '\0';
-
-    // print directly to CGA screen (fixed address)
     screen.print(buffer, pos, 0x07);
-    
-    // reset buffer
     pos = 0;
-
-
 }

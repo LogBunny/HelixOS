@@ -14,10 +14,10 @@
 #ifndef __cgastr_include__
 #define __cgastr_include__
 
-#include "object/strbuf.h"
+#include "object/o_stream.h"
 #include "machine/cgascr.h"
 
-class CGA_Stream : public Stringbuffer
+class CGA_Stream : public O_Stream
 {
 private:
     CGA_Screen screen;

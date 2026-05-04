@@ -16,7 +16,7 @@
 /* for implementing an (implicitly flushing) line termination.               */
 /*****************************************************************************/
 
-#include "o_stream.h"
+#include "object/o_stream.h"
 
 void O_Stream::set_base(Flags b) {
     flags &= ~(DEC | HEX | OCT | BIN); // clear all base flags
@@ -29,11 +29,6 @@ int O_Stream::get_base() const {
     if (flags & BIN) return 2;
     return 10;
 }
-
-void O_Stream::flush() {
-    buf->flush();
-}
-
 
 void O_Stream::set_dec() {
     set_base(DEC);
@@ -52,122 +47,103 @@ void O_Stream::set_bin() {
 }
 
 
-void O_Stream::write_unsigned_base(unsigned long long value) {
+void O_Stream::write_unsigned(unsigned long long value, int base)
+{
     char tmp[64];
     int i = 0;
+    const char* digits = "0123456789abcdef";
 
-    const char* digits = "0123456789ABCDEF";
+    if (base == 16) { put('0'); put('x'); }
+    else if (base == 2) { put('0'); put('b'); }
+    else if (base == 8) { put('0'); }
 
     if (value == 0) {
-        buf->put('0');
+        put('0');
         return;
     }
 
     while (value > 0) {
-        int base = get_base();
         tmp[i++] = digits[value % base];
         value /= base;
     }
 
     while (i--) {
-        buf->put(tmp[i]);
+        put(tmp[i]);
     }
 }
 
-O_Stream& O_Stream::operator<<(void* pointer) {
+O_Stream& O_Stream::operator<<(void* pointer)
+{
     unsigned long long addr = (unsigned long long)pointer;
 
-    buf->put('0');
-    buf->put('x');
-
-    write_unsigned_base_override(addr, 16);
+    write_unsigned(addr, 16);
 
     return *this;
 }
 
-void O_Stream::write_unsigned_base_override(unsigned long long value, int base_override) {
-    char tmp[64];
-    int i = 0;
-
-    const char* digits = "0123456789ABCDEF";
-
-    if (value == 0) {
-        buf->put('0');
-        return;
-    }
-
-    while (value > 0) {
-        tmp[i++] = digits[value % base_override];
-        value /= base_override;
-    }
-
-    while (i--) {
-        buf->put(tmp[i]);
-    }
-}
 
 O_Stream& O_Stream::operator<<(unsigned char c){
-    buf->put(c);
+    put(c);
     return *this;
 };
 
 O_Stream& O_Stream::operator<<(char c){
-    buf->put(c);
+    put(c);
     return *this;
 };
 
 O_Stream& O_Stream::operator<<(unsigned short number) {
-    write_unsigned_base(number);
-    return *this;
-};
-
-O_Stream& O_Stream::operator<<(short number) {
-    if (number < 0) {
-        buf->put('-');
-        write_unsigned_base((unsigned long long)(-number));
-    } else {
-        write_unsigned_base((unsigned long long)number);
-    }
-    return *this;
-};
-
-
-O_Stream& O_Stream::operator<<(unsigned int number) {
-    write_unsigned_base(number);
-    return *this;
-};
-
-
-O_Stream& O_Stream::operator<<(int number) {
-    if (number < 0) {
-        buf->put('-');
-        write_unsigned_base((unsigned long long)(-number));
-    } else {
-        write_unsigned_base((unsigned long long)number);
-    }
-    return *this;
-};
-
-O_Stream& O_Stream::operator<<(unsigned long number) {
-    write_unsigned_base(number);
+    write_unsigned(number, get_base());
     return *this;
 }
 
-O_Stream& O_Stream::operator<<(long number) {
-    if (number < 0) {
-        buf->put('-');
-        write_unsigned_base((unsigned long long)(-number));
+O_Stream& O_Stream::operator<<(short number) {
+    if (get_base() == 10 && number < 0) {
+        put('-');
+        write_unsigned((unsigned long long)(-number), 10);
     } else {
-        write_unsigned_base((unsigned long long)number);
+        write_unsigned((unsigned long long)(unsigned short)number, get_base());
     }
     return *this;
-};
+}
 
-O_Stream& O_Stream::operator<<(char* text) {
+
+O_Stream& O_Stream::operator<<(unsigned int number) {
+    write_unsigned(number, get_base());
+    return *this;
+}
+
+O_Stream& O_Stream::operator<<(int number) {
+    if (get_base() == 10 && number < 0) {
+        put('-');
+        write_unsigned((unsigned long long)(-number), 10);
+    } else {
+        write_unsigned((unsigned long long)(unsigned int)number, get_base());
+    }
+    return *this;
+}
+
+O_Stream& O_Stream::operator<<(unsigned long number) {
+    write_unsigned(number, get_base());
+    return *this;
+}
+
+
+O_Stream& O_Stream::operator<<(long number) {
+    if (get_base() == 10 && number < 0) {
+        put('-');
+        write_unsigned((unsigned long long)(-number), 10);
+    } else {
+        write_unsigned((unsigned long long)(unsigned long)number, get_base());
+    }
+    return *this;
+}
+
+O_Stream& O_Stream::operator<<(const char* text) {
     if (!text) return *this;
 
     while (*text) {
-        buf->put(*text++);
+        put(*text++);
     }
     return *this;
 }
