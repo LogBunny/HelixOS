@@ -18,10 +18,9 @@
 
 class Stringbuffer {
 protected:
-   static const int SIZE = 1024;
+   static const int SIZE = 80 + 1; // old terminals had 80 character line width and +1 is for abiding by c/cpp standard of null terminated strings
    char buffer[SIZE];
    int pos;
-   int size;
 public:
     Stringbuffer();
 	Stringbuffer(const Stringbuffer &copy) = delete; // prevent copying
