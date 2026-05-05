@@ -210,7 +210,7 @@ void Keyboard_Controller::get_ascii_code()
 // KEYBOARD_CONTROLLER: keyboard initialization: disables all LEDs and
 //                      sets the repeat rate to maximum.
 
-Keyboard_Controller::Keyboard_Controller() : ctrl_port(0x64), data_port(0x60)
+Keyboard_Controller::Keyboard_Controller() : leds(0), ctrl_port(0x64), data_port(0x60)
 {
 	// disable all LEDs (many PCs enable Num Lock during the boot process)
 	set_led(led::caps_lock, false);
@@ -279,31 +279,33 @@ void Keyboard_Controller::reboot()
 
 void Keyboard_Controller::set_repeat_rate(int speed, int delay)
 {
-    data_port.outb(kbd_cmd::set_speed);  // 0xF3
+	// Wait until input buffer is empty
+	while (ctrl_port.inb() & inpb)
+		;
+	data_port.outb(kbd_cmd::set_speed); // 0xF3
 
-    while (data_port.inb() != kbd_reply::ack);
-
-    data_port.outb((delay << 5) | speed);
-
-    while (data_port.inb() != kbd_reply::ack);
-
+	// Wait until input buffer is empty again
+	while (ctrl_port.inb() & inpb)
+		;
+	data_port.outb(((delay & 0x3) << 5) | (speed & 0x1f));
 }
 
 // SET_LED: sets or clears the specified LED
 
 void Keyboard_Controller::set_led(char led, bool on)
 {
-    if (on)
-        leds |= led;   // set bit
-    else
-        leds &= ~led;  // clear bit
+	if (on)
+		leds |= led; // set bit
+	else
+		leds &= ~led; // clear bit
 
-    data_port.outb(kbd_cmd::set_led);  // 0xED
+	// Wait until input buffer is empty
+	while (ctrl_port.inb() & inpb)
+		;
+	data_port.outb(kbd_cmd::set_led); // 0xED
 
-    while (data_port.inb() != kbd_reply::ack);  // 0xFA
-
-    data_port.outb(leds);
-
-    while (data_port.inb() != kbd_reply::ack);
-
+	// Wait until input buffer is empty again
+	while (ctrl_port.inb() & inpb)
+		;
+	data_port.outb(leds);
 }
