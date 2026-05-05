@@ -35,5 +35,13 @@ int main() {
   kout << "smiley:       " << static_cast<char>(1) << endl;
   kout.flush();
 
+  while (true) {
+    Key k = keyboard.key_hit();
+    if (k.valid() && k.ascii() != 0) {
+      kout << k.ascii();
+      kout.flush();
+    }
+  }
+
   return 0;
 }
