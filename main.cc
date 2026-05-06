@@ -35,10 +35,42 @@ int main() {
   kout << "smiley:       " << static_cast<char>(1) << endl;
   kout.flush();
 
+  int speed = 0;
+  int delay = 0;
+
+  kout << "Use Arrow keys to control repeat rate:" << endl;
+  kout << "UP/DOWN: Speed (0-31), LEFT/RIGHT: Delay (0-3)" << endl;
+  kout.flush();
+
   while (true) {
     Key k = keyboard.key_hit();
-    if (k.valid() && k.ascii() != 0) {
-      kout << k.ascii();
+    if (k.valid()) {
+      bool changed = false;
+      if (k.scancode() == Key::scan::up) {
+        if (speed > 0)
+          speed--;
+        changed = true;
+      } else if (k.scancode() == Key::scan::down) {
+        if (speed < 31)
+          speed++;
+        changed = true;
+      } else if (k.scancode() == Key::scan::left) {
+        if (delay > 0)
+          delay--;
+        changed = true;
+      } else if (k.scancode() == Key::scan::right) {
+        if (delay < 3)
+          delay++;
+        changed = true;
+      }
+
+      if (changed) {
+        keyboard.set_repeat_rate(speed, delay);
+        kout << endl
+             << "Repeat rate: Speed=" << speed << ", Delay=" << delay << endl;
+      } else if (k.ascii() != 0) {
+        kout << k.ascii();
+      }
       kout.flush();
     }
   }
