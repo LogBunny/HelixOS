@@ -18,8 +18,15 @@ class Plugbox {
 public:
 	Plugbox(const Plugbox &copy) = delete; // prevent copying
 	Plugbox& operator=(const Plugbox&) = delete; // prevent assignment
+	static const unsigned int timer = 32;
+	static const unsigned int keyboard = 33;
+	void assign(unsigned int slot, Gate& gate);
+	Gate& report(unsigned int slot);
 private:
 /* Add your code here */ 
+	Gate *slots[64];
 };
+
+extern Plugbox plugbox;
 
 #endif
