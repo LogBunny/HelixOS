@@ -18,7 +18,7 @@ class Application
 public:
 	Application (const Application &copy) = delete; // prevent copying
 	Application& operator=(const Application&) = delete; // prevent assignment
-/* Add your code here */ 
+	Application() {}
  
 	void action ();
 };

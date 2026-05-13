@@ -18,6 +18,8 @@ extern CPU cpu;
 Panic panic;
 
 void Panic::trigger(){
-	// TODO: add print out for unexpected interrupt
+	kout.setpos(0, 0);
+	kout << "PANIC: Unexpected interrupt! System halted." << endl;
+	kout.flush();
 	cpu.halt();	
 }

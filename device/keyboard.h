@@ -15,21 +15,20 @@
 #include "guard/gate.h"
 #include "machine/key.h"
  
-class Keyboard
-/* Add your code here */ 
+class Keyboard : public Gate, public Keyboard_Controller
 {
 public:
 	Keyboard(const Keyboard &copy) = delete; // prevent copying
 	Keyboard& operator=(const Keyboard&) = delete; // prevent assignment
-/* Add your code here */ 
- 
-/* Add your code here */ 
- 
+	Keyboard() {}
+
 	// PLUGIN: "Plugs in" the keyboard (driver). From now on, keypresses are handled.
 	void plugin();
 
-/* Add your code here */ 
-
+	// TRIGGER: The interrupt handling routine.
+	void trigger() override;
 };
+
+extern Keyboard keyboard;
 
 #endif

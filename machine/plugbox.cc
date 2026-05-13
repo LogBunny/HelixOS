@@ -27,6 +27,6 @@ void Plugbox::assign(unsigned int slot, Gate& gate){
 	}
 }
 
-void Plugbox::report(unsigned int slot){
+Gate& Plugbox::report(unsigned int slot){
 	return *slots[slot];
 }

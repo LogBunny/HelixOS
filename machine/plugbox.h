@@ -18,6 +18,7 @@ class Plugbox {
 public:
 	Plugbox(const Plugbox &copy) = delete; // prevent copying
 	Plugbox& operator=(const Plugbox&) = delete; // prevent assignment
+	Plugbox();
 	static const unsigned int timer = 32;
 	static const unsigned int keyboard = 33;
 	void assign(unsigned int slot, Gate& gate);

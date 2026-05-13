@@ -11,6 +11,7 @@
 /* INCLUDES */
 
 #include "machine/keyctrl.h"
+#include "machine/pic.h"
 
 /* STATIC MEMBERS */
 
@@ -230,22 +231,22 @@ Keyboard_Controller::Keyboard_Controller() : leds(0), ctrl_port(0x64), data_port
 
 Key Keyboard_Controller::key_hit()
 {
-    Key invalid;
+	Key invalid;
+	int status;
 
-    int status = ctrl_port.inb();
+	// Defensive check: process all available bytes in the buffer
+	while ((status = ctrl_port.inb()) & outb) {
+		if (status & auxb) {
+			data_port.inb(); // ignore mouse data
+			continue;
+		}
 
-    if (!(status & outb))
-        return invalid;
+		code = data_port.inb();
+		if (key_decoded())
+			return gather;
+	}
 
-    if (status & auxb)
-        return invalid;
-
-    code = data_port.inb();
-
-    if (key_decoded())
-        return gather;
-
-    return invalid;
+	return invalid;
 }
 
 // REBOOT: Reboots the PC. Yes, in a PC the keyboard controller is
@@ -279,21 +280,40 @@ void Keyboard_Controller::reboot()
 
 void Keyboard_Controller::set_repeat_rate(int speed, int delay)
 {
+	bool masked = pic.is_masked(PIC::keyboard);
+	pic.forbid(PIC::keyboard);
+
 	// Wait until input buffer is empty
 	while (ctrl_port.inb() & inpb)
 		;
 	data_port.outb(kbd_cmd::set_speed); // 0xF3
 
+	// Wait for ACK
+	while (!(ctrl_port.inb() & outb))
+		;
+	data_port.inb(); // consume ACK
+
 	// Wait until input buffer is empty again
 	while (ctrl_port.inb() & inpb)
 		;
 	data_port.outb(((delay & 0x3) << 5) | (speed & 0x1f));
+
+	// Wait for ACK
+	while (!(ctrl_port.inb() & outb))
+		;
+	data_port.inb(); // consume ACK
+
+	if (!masked)
+		pic.allow(PIC::keyboard);
 }
 
 // SET_LED: sets or clears the specified LED
 
 void Keyboard_Controller::set_led(char led, bool on)
 {
+	bool masked = pic.is_masked(PIC::keyboard);
+	pic.forbid(PIC::keyboard);
+
 	if (on)
 		leds |= led; // set bit
 	else
@@ -304,8 +324,21 @@ void Keyboard_Controller::set_led(char led, bool on)
 		;
 	data_port.outb(kbd_cmd::set_led); // 0xED
 
+	// Wait for ACK
+	while (!(ctrl_port.inb() & outb))
+		;
+	data_port.inb(); // consume ACK
+
 	// Wait until input buffer is empty again
 	while (ctrl_port.inb() & inpb)
 		;
 	data_port.outb(leds);
+
+	// Wait for ACK
+	while (!(ctrl_port.inb() & outb))
+		;
+	data_port.inb(); // consume ACK
+
+	if (!masked)
+		pic.allow(PIC::keyboard);
 }
