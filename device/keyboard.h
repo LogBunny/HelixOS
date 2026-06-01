@@ -17,6 +17,8 @@
  
 class Keyboard : public Gate, public Keyboard_Controller
 {
+private:
+	Key k;
 public:
 	Keyboard(const Keyboard &copy) = delete; // prevent copying
 	Keyboard& operator=(const Keyboard&) = delete; // prevent assignment

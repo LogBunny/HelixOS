@@ -17,7 +17,7 @@
 #include "gate.h"
 extern CPU cpu;
 void Guard::relay(Gate *item){
-
+	//item->epilogue();
 	if(avail()){
 		item->queued(false);
 		cpu.enable_int();
