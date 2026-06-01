@@ -21,6 +21,8 @@ void Keyboard::plugin() {
 }
 
 bool Keyboard::prologue() {
+	//kout<< "IRQ"<<endl;
+	//kout.flush();
 	k = key_hit();
 	if (k.valid()) {
 		if (k.ctrl() && k.alt() && k.scancode() == Key::scan::del) {
@@ -34,6 +36,8 @@ bool Keyboard::prologue() {
 }
 
 void Keyboard::epilogue(){
+	//kout<<"EPI"<<endl;
+	//kout.flush();
 	if(k.ascii()){
 		kout << k.ascii();
 		kout.flush();

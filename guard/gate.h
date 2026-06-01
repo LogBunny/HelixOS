@@ -21,7 +21,7 @@ class Gate: public Chain{
 		virtual bool prologue()=0;
 		virtual void epilogue() {}
 		void queued(bool q){
-			in_queue = true;
+			in_queue = q;
 		}
 		bool queued(){
 			return in_queue;
