@@ -13,7 +13,6 @@ extern CGA_Stream kout;
 
 int main() {
 	kout.setpos(0, 0);
-	kout << "PurrOS 2.0.0 - Task 2" << endl;
 	kout.flush();
 
 	// Initialize keyboard and interrupts

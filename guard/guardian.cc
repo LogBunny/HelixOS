@@ -14,6 +14,7 @@
 #include "machine/cpu.h"
 #include "guard.h"
 #include "device/cgastr.h"
+#include "machine/io_port.h"
 /* FUNCTIONS */
 
 extern "C" void guardian (unsigned int slot);
@@ -24,7 +25,9 @@ extern Plugbox plugbox; // singleton
 extern CPU cpu;
 void guardian (unsigned int slot)
 {
-	kout<< "IRQ: "<< slot << endl;
+	if(slot==39)
+		return;
+	//kout<< "IRQ: "<< slot << endl;
  	cpu.enable_int();
 //	plugbox.report(slot).prologue();
 	Gate &gate = plugbox.report(slot);
@@ -35,7 +38,11 @@ void guardian (unsigned int slot)
 			guard.relay(&gate);
 		}
 	}
-
-
+	// Manually send int complete
+	if (slot >= 40) {
+         // Slave PIC: send EOI to both
+         outb(0xa0, 0x20);
+        }
+        outb(0x20, 0x20);  // Master PIC EOI
 
 }

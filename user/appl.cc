@@ -18,7 +18,7 @@ extern CGA_Stream kout;
 
 void Application::action()
 {
-	kout << "PurrOS 2.0.0 - Task 2" << endl;
+	kout << "Helix OS 2.0.0 - Task 3" << endl;
 	kout << "Hello O_Stream!" << endl;
 	kout << "Number: " << 42 << endl;
 	kout << "Char test: " << 'A' << endl;
