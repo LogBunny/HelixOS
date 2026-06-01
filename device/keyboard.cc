@@ -32,7 +32,7 @@ bool Keyboard::prologue() {
 		//	kout.flush();
 		//}
 	}
-	return true;
+	return k.valid() && k.ascii() != 0;;
 }
 
 void Keyboard::epilogue(){

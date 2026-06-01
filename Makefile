@@ -163,12 +163,12 @@ clean:
 # ATTENTION: using the wrong device name here will destroy data on the specified
 # device! Do not run with root privileges!
 
-#bootdisk: $(OBJDIR)/bootdisk.iso
-#	@echo "CP		$<"
-#	$(VERBOSE) cp $< $(DRIVE_HD)
 bootdisk: $(OBJDIR)/bootdisk.iso
-	sudo dd if=$(OBJDIR)/bootdisk.iso of=$(DRIVE_HD) bs=4M conv=fsync status=progress
-	sync
+	@echo "CP		$<"
+	$(VERBOSE) cp $< $(DRIVE_HD)
+#bootdisk: $(OBJDIR)/bootdisk.iso
+#	sudo dd if=$(OBJDIR)/bootdisk.iso of=$(DRIVE_HD) bs=4M conv=fsync status=progress
+#	sync
 # --------------------------------------------------------------------------
 # 'qemu' runs the QEMU emulator with the system
 

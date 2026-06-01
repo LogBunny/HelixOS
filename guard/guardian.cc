@@ -25,10 +25,19 @@ extern Plugbox plugbox; // singleton
 extern CPU cpu;
 void guardian (unsigned int slot)
 {
-	if(slot==39)
-		return;
+	if(slot == 39){
+       		 outb(0x20, 0x20);
+        	return;
+    	}
+
+    	// Send EOI first, then re-enable interrupts
+    	if(slot >= 40)
+        	outb(0xa0, 0x20);
+    	outb(0x20, 0x20);
+
+    	cpu.enable_int();
 	//kout<< "IRQ: "<< slot << endl;
- 	cpu.enable_int();
+ 	//cpu.enable_int();
 //	plugbox.report(slot).prologue();
 	Gate &gate = plugbox.report(slot);
 	
@@ -39,10 +48,10 @@ void guardian (unsigned int slot)
 		}
 	}
 	// Manually send int complete
-	if (slot >= 40) {
+//	if (slot >= 40) {
          // Slave PIC: send EOI to both
-         outb(0xa0, 0x20);
-        }
-        outb(0x20, 0x20);  // Master PIC EOI
+  //       outb(0xa0, 0x20);
+    //    }
+      //  outb(0x20, 0x20);  // Master PIC EOI
 
 }
