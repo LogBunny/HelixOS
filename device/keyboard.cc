@@ -20,14 +20,23 @@ void Keyboard::plugin() {
 	pic.allow(PIC::keyboard);
 }
 
-void Keyboard::trigger() {
+bool Keyboard::prologue() {
 	Key k = key_hit();
 	if (k.valid()) {
 		if (k.ctrl() && k.alt() && k.scancode() == Key::scan::del) {
 			reboot();
-		} else if (k.ascii() != 0) {
-			kout << k.ascii();
-			kout.flush();
-		}
+		} //else if (k.ascii() != 0) {
+		//	kout << k.ascii();
+		//	kout.flush();
+		//}
+	}
+	return true;
+}
+
+void Keyboard::epilogue(){
+	Key k = key_hit();
+	if(k.ascii()){
+		kout << k.ascii();
+		kout.flush();
 	}
 }

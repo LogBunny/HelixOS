@@ -10,4 +10,39 @@
 /* synchronization takes place along the prologue/epilogue model.            */
 /*****************************************************************************/
 
-/* Add your code here */ 
+/* Add your code here */
+
+#include "guard.h"
+#include "machine/cpu.h"
+#include "gate.h"
+extern CPU cpu;
+void Guard::relay(Gate *item){
+
+	if(avail()){
+		item->queued(false);
+		cpu.enable_int();
+		item->epilogue();
+	}else{
+		if(!item->queued()){
+			item->queued(true);
+			cpu.disable_int();
+			queue.enqueue(item);
+			cpu.enable_int();
+		}
+	}
+}
+
+void Guard::leave(){
+	retne();
+
+	Gate *gate;
+
+	while((gate = (Gate*)queue.dequeue())){
+		cpu.disable_int();
+		gate->queued(false);
+		cpu.enable_int();
+		gate->epilogue();
+	}
+}
+
+Guard guard;

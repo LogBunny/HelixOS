@@ -13,11 +13,38 @@
 
 #ifndef __Locker_include__
 #define __Locker_include__
+#include "device/cgastr.h"
+#include "machine/cpu.h"
+
+extern CPU cpu;
 
 class Locker {
+private:
+	bool locked;
 public:
+	Locker() : locked(false) {}
 	Locker(const Locker &copy) = delete; // prevent copying
 	Locker& operator=(const Locker&) = delete; // prevent assignment
+	
+	void enter(){
+		if(locked){
+			kout << "LOCK ERROR: double enter()" << endl; 
+			cpu.halt();
+		}
+		locked = true;
+	}
+
+	void retne(){
+		if(!locked){
+			kout << "LOCK ERROR: double retne()" << endl;
+			cpu.halt();
+		}
+		locked = false;
+	}
+
+	bool avail(){
+		return !locked;
+	}
 /* Add your code here */ 
 };
 

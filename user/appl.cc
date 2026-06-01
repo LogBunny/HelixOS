@@ -11,6 +11,7 @@
 #include "user/appl.h"
 #include "device/cgastr.h"
 #include "machine/cpu.h"
+#include "guard/secure.h"
 
 extern CPU cpu;
 extern CGA_Stream kout;
@@ -43,15 +44,16 @@ void Application::action()
 
 	int counter = 0;
 	while (true) {
-		cpu.disable_int();
-		int x, y;
-		kout.getpos(x, y);
-		kout.setpos(0, 24);
-		kout << "Counter: " << counter++ << "  ";
-		kout.flush();
-		kout.setpos(x, y);
-		cpu.enable_int();
-
+		{
+			Secure secure;
+			int x, y;
+			kout.getpos(x, y);
+			kout.setpos(0, 24);
+			kout << "Counter: " << counter++ << "  ";
+			kout.flush();
+			kout.setpos(x, y);
+		
+		}
 		for (volatile int i = 0; i < 2000000; i++)
 			;
 	}

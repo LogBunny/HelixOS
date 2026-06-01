@@ -25,8 +25,10 @@ public:
 	// PLUGIN: "Plugs in" the keyboard (driver). From now on, keypresses are handled.
 	void plugin();
 
-	// TRIGGER: The interrupt handling routine.
-	void trigger() override;
+	// PROLOGUE: To start the interrupt handling routine.
+	bool prologue() override;
+
+	void epilogue() override;
 };
 
 extern Keyboard keyboard;

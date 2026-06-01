@@ -14,7 +14,19 @@
 
 #ifndef __Secure_include__
 #define __Secure_include__
+#include "guard.h"
 
-/* Add your code here */ 
+extern Guard guard;
+
+class Secure{
+public:
+	Secure(){
+		guard.enter();
+	}
+
+	~Secure(){
+		guard.leave();
+	}
+};
 
 #endif

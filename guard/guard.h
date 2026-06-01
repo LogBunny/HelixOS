@@ -14,13 +14,21 @@
 #define __Guard_include__
 
 /* Add your code here */ 
-
+#include "object/queue.h"
+#include "locker.h"
+#include "gate.h"
 class Guard : public Locker {
+private:
+	Queue queue;
 public:
 	Guard (const Guard &copy) = delete; // prevent copying
 	Guard& operator=(const Guard&) = delete; // prevent assignment
 	Guard () {}
-/* Add your code here */ 
+
+	void leave();
+	void relay(Gate *item); 
 };
+
+extern Guard guard;
 
 #endif
