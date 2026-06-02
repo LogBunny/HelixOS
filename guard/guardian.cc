@@ -43,7 +43,7 @@ void guardian (unsigned int slot)
 	
 	if(gate.prologue()){
 		if(!gate.queued()){
-			gate.queued(true);
+			//gate.queued(true);
 			guard.relay(&gate);
 		}
 	}
