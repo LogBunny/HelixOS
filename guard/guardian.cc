@@ -31,9 +31,9 @@ void guardian (unsigned int slot)
     	}
 
     	// Send EOI first, then re-enable interrupts
-    	if(slot >= 40)
-        	outb(0xa0, 0x20);
-    	outb(0x20, 0x20);
+    	//if(slot >= 40)
+        //	outb(0xa0, 0x20);
+    	//outb(0x20, 0x20);
 
     	cpu.enable_int();
 	//kout<< "IRQ: "<< slot << endl;
