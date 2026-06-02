@@ -23,7 +23,7 @@ void Guard::relay(Gate *item){
 		item->queued(false);
 		cpu.enable_int();
 		item->epilogue();
-		leave();
+		retne();
 	}else{
 		if(!item->queued()){
 			item->queued(true);
