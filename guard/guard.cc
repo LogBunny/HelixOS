@@ -38,7 +38,7 @@ void Guard::leave(){
 	retne();
 
 	Gate *gate;
-	cpu.disable_int();
+	//cpu.disable_int();
 	while((gate = (Gate*)queue.dequeue())){
 		gate->queued(false);
 		cpu.enable_int();
