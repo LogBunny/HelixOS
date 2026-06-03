@@ -36,9 +36,6 @@ void guardian (unsigned int slot)
         	outb(0xa0, 0x20);
     	outb(0x20, 0x20);
 
-	// Re-enable interrupts to allow higher-priority nesting
-	cpu.enable_int();
-
 	Gate &gate = plugbox.report(slot);
 
 	if(gate.prologue()){

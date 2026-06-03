@@ -36,7 +36,7 @@ void Guard::relay(Gate *item){
 }
 
 void Guard::leave(){
-//`:w	cpu.disable_int();
+    cpu.disable_int();
 	Gate *gate;
 	while((gate = (Gate*)queue.dequeue())){
 		gate->queued(false);

@@ -11,7 +11,6 @@
 #include "user/appl.h"
 #include "device/cgastr.h"
 #include "machine/cpu.h"
-#include "guard/secure.h"
 
 extern CPU cpu;
 extern CGA_Stream kout;
@@ -45,7 +44,7 @@ void Application::action()
 	int counter = 0;
 	while (true) {
 		{
-			Secure secure;
+			
 			int x, y;
 			kout.getpos(x, y);
 			kout.setpos(0, 24);
