@@ -371,7 +371,7 @@ reprogram_pics:
 	out    0xa1, al
 	call   delay
 	; set it to mannual mode aka 0x01  support our own testing rig
-	mov    al, 0x03   ; ICW4: 8086 mode and automatic EOI
+	mov    al, 0x01   ; ICW4: 8086 mode and automatic EOI
 	out    0x21, al
 	call   delay
 	out    0xa1, al
