@@ -15,7 +15,7 @@
 /* Add your code here */ 
 class Gate: public Chain{
 	private:
-		bool in_queue;
+		volatile bool in_queue;
 	public:
 		Gate() : in_queue(false) {}
 		virtual bool prologue()=0;

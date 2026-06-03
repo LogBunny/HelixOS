@@ -25,33 +25,19 @@ extern Plugbox plugbox; // singleton
 extern CPU cpu;
 void guardian (unsigned int slot)
 {
-	if(slot == 39){
-       		 outb(0x20, 0x20);
-        	return;
-    	}
-
-    	// Send EOI first, then re-enable interrupts
-    	//if(slot >= 40)
-        //	outb(0xa0, 0x20);
-    	//outb(0x20, 0x20);
-
-    	cpu.enable_int();
-	//kout<< "IRQ: "<< slot << endl;
- 	//cpu.enable_int();
-//	plugbox.report(slot).prologue();
-	Gate &gate = plugbox.report(slot);
-	
-	if(gate.prologue()){
-		if(!gate.queued()){
-			//gate.queued(true);
-			guard.relay(&gate);
-		}
+	// Spurious IRQ from master (slot 39) or slave (slot 47):
+	// In auto-EOI mode no manual EOI needed, just return.
+	if(slot == 39 || slot == 47){
+		return;
 	}
-	// Manually send int complete
-//	if (slot >= 40) {
-         // Slave PIC: send EOI to both
-  //       outb(0xa0, 0x20);
-    //    }
-      //  outb(0x20, 0x20);  // Master PIC EOI
 
+	// Re-enable interrupts to allow higher-priority nesting
+	cpu.enable_int();
+
+	Gate &gate = plugbox.report(slot);
+
+	if(gate.prologue()){
+		// relay() handles the queued-check atomically under cli
+		guard.relay(&gate);
+	}
 }

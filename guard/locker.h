@@ -20,7 +20,7 @@ extern CPU cpu;
 
 class Locker {
 private:
-	bool locked;
+	volatile bool locked;
 public:
 	Locker() : locked(false) {}
 	Locker(const Locker &copy) = delete; // prevent copying

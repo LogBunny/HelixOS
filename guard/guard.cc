@@ -17,34 +17,35 @@
 #include "gate.h"
 extern CPU cpu;
 void Guard::relay(Gate *item){
-	//item->epilogue();
+	cpu.disable_int();
 	if(avail()){
 		enter();
 		item->queued(false);
 		cpu.enable_int();
 		item->epilogue();
+		cpu.disable_int();
 		leave();
+		cpu.enable_int();
 	}else{
 		if(!item->queued()){
 			item->queued(true);
-			cpu.disable_int();
 			queue.enqueue(item);
-			cpu.enable_int();
 		}
+		cpu.enable_int();
 	}
 }
 
 void Guard::leave(){
-	retne();
-
+	cpu.disable_int();
 	Gate *gate;
-	//cpu.disable_int();
 	while((gate = (Gate*)queue.dequeue())){
 		gate->queued(false);
 		cpu.enable_int();
 		gate->epilogue();
 		cpu.disable_int();
 	}
+	retne();
+	cpu.enable_int();
 }
 
 Guard guard;
