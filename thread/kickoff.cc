@@ -13,5 +13,12 @@
 /*****************************************************************************/
 
 #include "thread/kickoff.h"
-/* Add your code here */ 
- 
+#include "thread/coroutine.h"
+#include "thread/scheduler.h"
+
+extern Scheduler scheduler;
+
+void kickoff(void* dummy1, void* dummy2, void* dummy3, void* dummy4, void* dummy5, void* dummy6, Coroutine* object) {
+	object->action();
+	scheduler.exit();
+}

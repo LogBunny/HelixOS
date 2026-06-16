@@ -10,7 +10,20 @@
 /* which thread shall run next.                                              */
 /*****************************************************************************/
 
-/* Add your code here */ 
- 
-/* Add your code here */ 
- 
+#include "user/loop.h"
+#include "device/cgastr.h"
+#include "thread/scheduler.h"
+
+extern CGA_Stream kout;
+extern Scheduler scheduler;
+
+Loop::Loop(char id, int pos_x, int pos_y) : Entrant(&stack[4096]), pos_x(pos_x), pos_y(pos_y), id(id) {}
+
+void Loop::action() {
+	for (int i = 0; i < 1000; i++) {
+		kout.setpos(pos_x, pos_y);
+		kout << id << ": " << i << "  ";
+		kout.flush();
+		scheduler.yield();
+	}
+}

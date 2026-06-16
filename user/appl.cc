@@ -12,13 +12,19 @@
 #include "device/cgastr.h"
 #include "machine/cpu.h"
 #include "guard/secure.h"
+#include "user/loop.h"
+#include "thread/scheduler.h"
 
 extern CPU cpu;
 extern CGA_Stream kout;
+extern Scheduler scheduler;
+
+Loop loop1('A', 0, 20);
+Loop loop2('B', 40, 20);
 
 void Application::action()
 {
-	kout << "Helix OS 2.0.0 - Task 3" << endl;
+	kout << "Helix OS 2.0.0 - Task 4" << endl;
 	kout << "Hello O_Stream!" << endl;
 	kout << "Number: " << 42 << endl;
 	kout << "Char test: " << 'A' << endl;
@@ -42,6 +48,9 @@ void Application::action()
 	kout << "smiley:       " << static_cast<char>(1) << endl;
 	kout.flush();
 
+	scheduler.schedule(&loop1);
+	scheduler.schedule(&loop2);
+
 	int counter = 0;
 	while (true) {
 		{
@@ -52,9 +61,7 @@ void Application::action()
 			kout << "Counter: " << counter++ << "  ";
 			kout.flush();
 			kout.setpos(x, y);
-		
 		}
-		for (volatile int i = 0; i < 2000000; i++)
-			;
+		scheduler.yield();
 	}
 }

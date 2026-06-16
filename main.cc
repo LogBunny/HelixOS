@@ -4,12 +4,15 @@
 #include "machine/plugbox.h"
 #include "device/keyboard.h"
 #include "user/appl.h"
+#include "thread/scheduler.h"
 
 extern CPU cpu;
 extern PIC pic;
 extern Plugbox plugbox;
 extern Keyboard keyboard;
 extern CGA_Stream kout;
+
+Scheduler scheduler;
 
 int main() {
 	kout.setpos(0, 0);
@@ -20,7 +23,8 @@ int main() {
 	cpu.enable_int();
 
 	Application app;
-	app.action();
+	scheduler.schedule(&app);
+	scheduler.resume();
 
 	return 0;
 }

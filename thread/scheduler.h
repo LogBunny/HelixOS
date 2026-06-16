@@ -12,16 +12,24 @@
 #define __schedule_include__
 
 #include "thread/dispatch.h"
-/* Add your code here */ 
+#include "object/queue.h"
+#include "thread/entrant.h"
 
-class Scheduler
-/* Add your code here */ 
-{
+class Scheduler : public Dispatcher {
+private:
+	Queue ready_queue;
 public:
 	Scheduler (const Scheduler &copy) = delete; // prevent copying
 	Scheduler& operator=(const Scheduler&) = delete; // prevent assignment
-/* Add your code here */ 
- 
+
+	Scheduler() {}
+
+	void schedule(Entrant* item);
+	void remove(Entrant* item);
+	void yield();
+	void exit();
+	void kill(Entrant* item);
+	void resume();
 };
 
 #endif
