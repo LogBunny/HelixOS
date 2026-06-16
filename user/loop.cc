@@ -13,17 +13,26 @@
 #include "user/loop.h"
 #include "device/cgastr.h"
 #include "thread/scheduler.h"
+#include "guard/secure.h"
+#include <cstdint>
 
 extern CGA_Stream kout;
 extern Scheduler scheduler;
 
-Loop::Loop(char id, int pos_x, int pos_y) : Entrant(&stack[4096]), pos_x(pos_x), pos_y(pos_y), id(id) {}
+Loop::Loop(char id, int pos_x, int pos_y)
+    : Entrant(&stack[4096]), pos_x(pos_x), pos_y(pos_y), id(id) {}
 
 void Loop::action() {
-	for (int i = 0; i < 1000; i++) {
-		kout.setpos(pos_x, pos_y);
-		kout << id << ": " << i << "  ";
-		kout.flush();
-		scheduler.yield();
-	}
+  for (int i = 0; i < INT64_MAX; i++) {
+    {
+      Secure secure;
+      int x, y;
+      kout.getpos(x, y);
+      kout.setpos(pos_x, pos_y);
+      kout << id << ": " << i << "  ";
+      kout.flush();
+      kout.setpos(x, y);
+    }
+    scheduler.schedule();
+  }
 }

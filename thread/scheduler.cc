@@ -13,15 +13,11 @@
 
 extern CPU cpu;
 
-void Scheduler::schedule(Entrant* item) {
-	ready_queue.enqueue(item);
+void Scheduler::ready(Entrant& that) {
+	ready_queue.enqueue(&that);
 }
 
-void Scheduler::remove(Entrant* item) {
-	ready_queue.remove(item);
-}
-
-void Scheduler::yield() {
+void Scheduler::schedule() {
 	Entrant* next = (Entrant*)ready_queue.dequeue();
 	if (next) {
 		Entrant* current = (Entrant*)active();
@@ -44,11 +40,11 @@ void Scheduler::exit() {
 	}
 }
 
-void Scheduler::kill(Entrant* item) {
-	if (active() == item) {
+void Scheduler::kill(Entrant& that) {
+	if (active() == &that) {
 		exit();
 	} else {
-		remove(item);
+		ready_queue.remove(&that);
 	}
 }
 

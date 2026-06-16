@@ -24,11 +24,10 @@ public:
 
 	Scheduler() {}
 
-	void schedule(Entrant* item);
-	void remove(Entrant* item);
-	void yield();
+	void ready(Entrant& that);
+	void schedule();
 	void exit();
-	void kill(Entrant* item);
+	void kill(Entrant& that);
 	void resume();
 };
 

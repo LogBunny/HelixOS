@@ -29,7 +29,7 @@ public:
 	Coroutine(void* tos);
 	virtual void action() = 0;
 	void go();
-	void resume(Coroutine* next);
+	void resume(Coroutine& next);
 };
 
 #endif

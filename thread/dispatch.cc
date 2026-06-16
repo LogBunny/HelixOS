@@ -22,7 +22,7 @@ void Dispatcher::go(Coroutine& first) {
 void Dispatcher::dispatch(Coroutine& next) {
 	Coroutine* previous = life;
 	life = &next;
-	previous->resume(&next);
+	previous->resume(next);
 }
 
 Coroutine* Dispatcher::active() {

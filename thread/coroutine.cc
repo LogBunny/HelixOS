@@ -36,6 +36,6 @@ void Coroutine::go() {
 	toc_go(&regs);
 }
 
-void Coroutine::resume(Coroutine* next) {
-	toc_switch(&regs, &next->regs);
+void Coroutine::resume(Coroutine& next) {
+	toc_switch(&regs, &next.regs);
 }

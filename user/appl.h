@@ -15,12 +15,10 @@
 
 class Application : public Entrant
 {
-private:
-	char stack[4096];
 public:
 	Application (const Application &copy) = delete; // prevent copying
 	Application& operator=(const Application&) = delete; // prevent assignment
-	Application() : Entrant(&stack[4096]) {}
+	Application(void* tos) : Entrant(tos) {}
  
 	void action ();
 };

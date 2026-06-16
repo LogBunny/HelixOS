@@ -12,15 +12,11 @@
 #include "device/cgastr.h"
 #include "machine/cpu.h"
 #include "guard/secure.h"
-#include "user/loop.h"
 #include "thread/scheduler.h"
 
 extern CPU cpu;
 extern CGA_Stream kout;
 extern Scheduler scheduler;
-
-Loop loop1('A', 0, 20);
-Loop loop2('B', 40, 20);
 
 void Application::action()
 {
@@ -48,9 +44,6 @@ void Application::action()
 	kout << "smiley:       " << static_cast<char>(1) << endl;
 	kout.flush();
 
-	scheduler.schedule(&loop1);
-	scheduler.schedule(&loop2);
-
 	int counter = 0;
 	while (true) {
 		{
@@ -62,6 +55,6 @@ void Application::action()
 			kout.flush();
 			kout.setpos(x, y);
 		}
-		scheduler.yield();
+		scheduler.schedule();
 	}
 }
