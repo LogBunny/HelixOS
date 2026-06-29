@@ -12,11 +12,11 @@
 #include "device/cgastr.h"
 #include "machine/cpu.h"
 #include "guard/secure.h"
-#include "thread/scheduler.h"
+#include "syscall/guarded_scheduler.h"
 
 extern CPU cpu;
 extern CGA_Stream kout;
-extern Scheduler scheduler;
+extern Guarded_Scheduler scheduler;
 
 void Application::action()
 {

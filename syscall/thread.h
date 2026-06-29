@@ -12,15 +12,16 @@
 #define __thread_include__
 
 /* Add your code here */ 
- 
-class Thread
+#include "thread/entrant.h" 
+class Thread: public Entrant
 /* Add your code here */ 
  
 {
 public:
 	Thread(const Thread &copy) = delete; // prevent copying
 	Thread& operator=(const Thread&) = delete; // prevent assignment
-/* Add your code here */ 
+/* Add your code here */
+	Thread(void *tos): Entrant(tos){}	
  
 };
 

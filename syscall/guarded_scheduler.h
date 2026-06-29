@@ -12,14 +12,19 @@
 #define __guarded_scheduler_include__
 
 /* Add your code here */ 
-
-class Guarded_Scheduler
+#include "thread.h"
+#include "thread/scheduler.h"
+class Guarded_Scheduler:public Scheduler
 /* Add your code here */ 
 {
 public:
 	Guarded_Scheduler(const Guarded_Scheduler &copy) = delete; // prevent copying
 	Guarded_Scheduler& operator=(const Guarded_Scheduler&) = delete; // prevent assignment
 	Guarded_Scheduler () {}
+	void ready(Thread &that);
+	void exit();
+	void kill(Thread &that);
+	void resume();
 /* Add your code here */ 
 };
 
