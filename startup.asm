@@ -370,6 +370,7 @@ reprogram_pics:
 	mov    al, 0x02   ; ICW3 slave: connected to master's IRQ2
 	out    0xa1, al
 	call   delay
+	; set it to mannual mode aka 0x01  support our own testing rig
 	mov    al, 0x03   ; ICW4: 8086 mode and automatic EOI
 	out    0x21, al
 	call   delay

@@ -166,7 +166,9 @@ clean:
 bootdisk: $(OBJDIR)/bootdisk.iso
 	@echo "CP		$<"
 	$(VERBOSE) cp $< $(DRIVE_HD)
-
+#bootdisk: $(OBJDIR)/bootdisk.iso
+#	sudo dd if=$(OBJDIR)/bootdisk.iso of=$(DRIVE_HD) bs=4M conv=fsync status=progress
+#	sync
 # --------------------------------------------------------------------------
 # 'qemu' runs the QEMU emulator with the system
 

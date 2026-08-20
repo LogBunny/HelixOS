@@ -11,14 +11,14 @@
 #ifndef __application_include__
 #define __application_include__
 
-class Application
- 
-{
+#include "thread/entrant.h"
 
+class Application : public Entrant
+{
 public:
 	Application (const Application &copy) = delete; // prevent copying
 	Application& operator=(const Application&) = delete; // prevent assignment
-/* Add your code here */ 
+	Application(void* tos) : Entrant(tos) {}
  
 	void action ();
 };

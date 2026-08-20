@@ -10,15 +10,34 @@
 /*****************************************************************************/
 
 /* INCLUDES */
-
+#include "machine/plugbox.h"
+#include "machine/cpu.h"
+#include "guard.h"
+#include "device/cgastr.h"
+#include "machine/io_port.h"
 /* FUNCTIONS */
 
 extern "C" void guardian (unsigned int slot);
 
 /* GUARDIAN: Low-level interrupt handling. We will extend this function at */
 /*           a later point in time.                                        */
-
+extern Plugbox plugbox; // singleton
+extern CPU cpu;
 void guardian (unsigned int slot)
 {
- 
+	// Spurious IRQ from master (slot 39) or slave (slot 47):
+	// In auto-EOI mode no manual EOI needed, just return.
+	if(slot == 39 || slot == 47){
+		return;
+	}
+
+	// Re-enable interrupts to allow higher-priority nesting
+	cpu.enable_int();
+
+	Gate &gate = plugbox.report(slot);
+
+	if(gate.prologue()){
+		// relay() handles the queued-check atomically under cli
+		guard.relay(&gate);
+	}
 }
